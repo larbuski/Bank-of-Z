@@ -47,7 +47,7 @@ global:
   fel_hlq: "FEL"
   ipv_hlq: "IPV"
   pli_hlq: "IBMZ.V6R2M0"  # h3n
-  debug_hlq: "EQAW"
+  debug_hlq: "EQA.V17R0M0"
   debug_stc_user: "STCDBG"  # STC userid for the Debug Profile Service task
   asm_hlq: "ASM"
 
