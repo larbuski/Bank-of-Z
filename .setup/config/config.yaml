@@ -45,7 +45,7 @@ global:
   igzxjni2: "/usr/lpp/IBM/cobol/V6R4M0/lib/igzxjni2.x"  # h3n: COBOL 6.5 zFS not mounted
   igy_hlq: "IGY.V6R5M0"
   fel_hlq: "FEL"
-  ipv_hlq: "IPV"
+  ipv_hlq: "IPV.V1R10M0"  # h3n
   pli_hlq: "IBMZ.V6R2M0"  # h3n
   debug_hlq: "EQA.V17R0M0"
   debug_stc_user: "STCDBG"  # STC userid for the Debug Profile Service task
