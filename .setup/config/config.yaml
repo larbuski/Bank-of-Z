@@ -79,7 +79,7 @@ global:
 
   # DB2
   # Opt in to provisioning a new Db2 subsystem instead of using an existing one.
-  db2_provision: "true"  # h3n: no DBD1 exists on the image, provision it with zconfig
+  db2_provision: "false"  # h3n: use the image's own DBD1 (DSN131.*). A zconfig-provisioned DBD1 could not open DBD01/DSNDB01X (00C200EF)
   # When true, each environment run removes the zconfig-managed subsystem
   # before provisioning it again. This is destructive and requires
   # db2_provision: "true".
@@ -87,7 +87,7 @@ global:
   db2_hlq: "DSN.V13R1M0"  # h3n: Db2 13 product libraries
   db2_dsntep: "DSNTEP13"
   db2_ssid: "DBD1"
-  db2_runlib: "{{ (global.db2_hlq ~ '.') if global.db2_provision | string | lower == 'true' else '' }}{{ global.db2_ssid }}.RUNLIB.LOAD"
+  db2_runlib: "DSN131.RUNLIB.LOAD"  # h3n: holds DSNTEP2 built by playbooks/boz-dsntep.yml (plan DSNTEP13)
   db2_sqlid: "{{ global.zos_current_user }}"
   db2_java_dir: "/usr/lpp/db2d10"
   db2_grants:
