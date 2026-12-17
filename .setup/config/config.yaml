@@ -225,7 +225,7 @@ zosconnect:
   http_port: "{{ global.zosconnect_http_port }}"
   https_port: "{{ global.zosconnect_https_port }}"
   task_user: "{{ global.zosconnect_task_user }}"
-  sys_proclib: "{{ global.sys_proclib }}"
+  sys_proclib: "USER.PROCLIB"  # h3n: SYS1.PROCLIB not writable
 
 # Frontend Liberty Server (separate from z/OS Connect)
 frontend:
@@ -234,7 +234,7 @@ frontend:
   server_name: "bankz-frontend"
   http_port: "{{ global.frontend_http_port }}"
   https_port: "{{ global.frontend_https_port }}"
-  sys_proclib: "{{ global.sys_proclib }}"
+  sys_proclib: "USER.PROCLIB"  # h3n: SYS1.PROCLIB not writable
   task_user: "{{ global.frontend_task_user }}"
 
 # CICS attributes
