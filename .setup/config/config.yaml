@@ -65,7 +65,7 @@ global:
   # CICS
   cics_hlq: "DFH.V6R3M0"  # h3n
   cics_uss_dir: "/usr/lpp/cicsts/dfh630"  # h3n
-  cics_sec: "YES"
+  cics_sec: "NO"
 
   # IMS
   ims_disabled: "false"
