@@ -10,7 +10,7 @@ version: "1.0.0"
 global:
 
   # Sandbox
-  sandbox_root: "/usr/local/sandboxes"
+  sandbox_root: "/u/ibmuser/sandboxes"  # h3n: /usr/local is read-only; own zFS IBMUSER.BOZ.SANDBOX.ZFS
 
   # Application
   app_name: "Bank-of-Z"
@@ -22,7 +22,7 @@ global:
   app_modification: "0"
 
   # Tools
-  java_home: "{{ sandbox.root }}/tools/J21.0_64"
+  java_home: "/usr/lpp/java/J21.0_64"  # h3n: system Java 21 (Semeru), not under the sandbox
   python_home: "/usr/lpp/IBM/cyp/v3r14/pyz"
   zoau_home: "/usr/lpp/IBM/zoau"  # versioned installs: /usr/lpp/IBM/zoau/v1r4 or /usr/lpp/IBM/zoau/v1r3  pre-1.3: /usr/lpp/IBM/zoautil
   zconfig_home: "{{ global.sandbox_root }}/tools/zconfig"
@@ -30,8 +30,8 @@ global:
   dbb_home: "{{ global.sandbox_root }}/tools/dbb"
   gradle_home:  "{{ global.sandbox_root }}/tools/gradle-9.5.1"
   zcodescan_home: "/global/opt/pyenv/akf"
-  wazideploy_home: "/global/opt/pyenv/gdp"
-  zosconnect_home: "/usr/lpp/IBM/zosconnect"
+  wazideploy_home: "{{ global.sandbox_root }}/tools/gdp"  # h3n: installed by boz-prereqs.yml
+  zosconnect_home: "/usr/lpp/IBM/zosconnect/v3r0"
   liberty_home: "/usr/lpp/liberty_zos/25.0.0.9"
 
   # z/OS System
@@ -41,12 +41,12 @@ global:
   zos_keyring: "BOZRING"
   zos_create_certs: True
   sys_proclib: "SYS1.PROCLIB"
-  tcpip_hlq: "TCPIP"
-  igzxjni2: "/usr/lpp/IBM/cobol/igyv6r5/lib/igzxjni2.x"
+  tcpip_hlq: "EZA"  # h3n: TCP/IP libraries are EZA.SEZA*
+  igzxjni2: "/usr/lpp/IBM/cobol/V6R4M0/lib/igzxjni2.x"  # h3n: COBOL 6.5 zFS not mounted
   igy_hlq: "IGY.V6R5M0"
   fel_hlq: "FEL"
   ipv_hlq: "IPV"
-  pli_hlq: "PLI.V6R2M0"
+  pli_hlq: "IBMZ.V6R2M0"  # h3n
   debug_hlq: "EQAW"
   debug_stc_user: "STCDBG"  # STC userid for the Debug Profile Service task
   asm_hlq: "ASM"
@@ -63,28 +63,28 @@ global:
 
 
   # CICS
-  cics_hlq: "CICSTS63"
-  cics_uss_dir: "/usr/lpp/cicsts/cicsts63"
+  cics_hlq: "DFH.V6R3M0"  # h3n
+  cics_uss_dir: "/usr/lpp/cicsts/dfh630"  # h3n
   cics_sec: "YES"
 
   # IMS
   ims_disabled: "false"
-  ims_sys_hlq: "IMSV15"
-  ims_java_dir: "/usr/lpp/ims/imsjava"
+  ims_sys_hlq: "DFS.V15RXM0"  # h3n
+  ims_java_dir: "/usr/lpp/ims/imsjava91"  # h3n
   ims_datastore: "IMS2"
   ims_dfsplex: "PLEX2"
-  ims_ixvolser: "IMSV15"
+  ims_ixvolser: "PP0N6P"  # h3n: volume holding the IMS product libraries
   ims_irlm_enablement: false
   ims_database_lock_manager_server_name: "IRLM"
 
   # DB2
   # Opt in to provisioning a new Db2 subsystem instead of using an existing one.
-  db2_provision: "false"
+  db2_provision: "true"  # h3n: no DBD1 exists on the image, provision it with zconfig
   # When true, each environment run removes the zconfig-managed subsystem
   # before provisioning it again. This is destructive and requires
   # db2_provision: "true".
   db2_reprovision: "false"
-  db2_hlq: "DB2V13"
+  db2_hlq: "DSN.V13R1M0"  # h3n: Db2 13 product libraries
   db2_dsntep: "DSNTEP13"
   db2_ssid: "DBD1"
   db2_runlib: "{{ (global.db2_hlq ~ '.') if global.db2_provision | string | lower == 'true' else '' }}{{ global.db2_ssid }}.RUNLIB.LOAD"
@@ -95,7 +95,7 @@ global:
 
   # MQ
   mq_qmgr_name: "MQ21"
-  mq_install_hlq: "MQCD94"
+  mq_install_hlq: "CSQ.V9R4MX"  # h3n
   mq_qmgr_hlq: "CSQ.{{ mq.qmgr_name }}"
   mq_cpf: "!{{ mq.qmgr_name }}"
   mq_proclib: "SYS1.PROCLIB"
@@ -110,9 +110,10 @@ db2_provisioning:
   catalog: "{{ global.db2_ssid }}"
   user_catalog: "CATALOG.VS01.DB2V13"
   authid: "{{ global.zos_admin_user }}"
-  volume: "DB2V13"
-  storage_class: "SGDB213"
-  data_class: "DCDB2EXT"
+  # h3n: no DB2V13 volume or SGDB213/DCDB2EXT classes exist; leave empty so SMS ACS routines pick (POOL1)
+  volume: ""
+  storage_class: ""
+  data_class: ""
   # Java runtime for the Db2 Java WLM environment. This must be a Java home,
   # not the Db2 installation directory used for JDBC and Db2 Java classes.
   java_home: "{{ global.java_home }}"
